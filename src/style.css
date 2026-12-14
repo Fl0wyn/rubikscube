@@ -1,3 +1,166 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Couleurs du site, exposées à Tailwind (bg-surface, text-doux…). */
+@theme inline {
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-bord: var(--bord);
+  --color-texte: var(--texte);
+  --color-doux: var(--texte-doux);
+  --color-accent: var(--accent);
+  --color-accent-doux: var(--accent-doux);
+  --color-sur-accent: var(--sur-accent);
+}
+
+:root {
+  color-scheme: light dark;
+
+  --fond: light-dark(#f4f5f7, #0d0e11);
+  --surface: light-dark(#ffffff, #16181c);
+  --surface-2: light-dark(#eef0f4, #1d2025);
+  --bord: light-dark(#e0e3e9, #2a2e35);
+  --texte: light-dark(#15171b, #eceef2);
+  --texte-doux: light-dark(#575e6c, #9ca3af);
+  --accent: light-dark(#1f52d1, #8db2ff);
+  --accent-doux: light-dark(#e2eaff, #1b2846);
+  --sur-accent: light-dark(#ffffff, #0b1222);
+
+  /* Cube */
+  --plastique: #121316;
+  /* Assez foncé pour ne pas se confondre avec le blanc. */
+  --gris: light-dark(#9ea5b1, #4a4f59);
+  --jaune: #ffd23f;
+  --blanc: #f6f6f1;
+  --vert: #13a150;
+  --orange: #ff7a1a;
+  --bleu: #1f5fd6;
+  --rouge: #d42a32;
+
+  /* Pictogrammes des mouvements */
+  --picto-corps: light-dark(#b5bcc8, #0b0c0f);
+  --picto-fond: light-dark(#e6e9ee, #3a3f48);
+  --picto-couche: light-dark(#9fbaf6, #3d63c4);
+  --picto-fleche: light-dark(#173fa8, #ffffff);
+  --picto-contour: light-dark(#ffffff, #0b0c0f);
+
+  accent-color: var(--accent);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--fond);
+    color: var(--texte);
+    font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Hors couche, ces règles écraseraient les utilitaires (ex. [--s:17px]). */
+@layer components {
+  /* ——— Cube 3D (voir components/Cube3D.vue) ——— */
+
+  .scene {
+    --s: 30px; /* taille d'un cubie */
+    width: calc(var(--s) * 5.4);
+    height: calc(var(--s) * 5.4);
+    perspective: calc(var(--s) * 26);
+    display: grid;
+    place-items: center;
+    user-select: none;
+    -webkit-user-select: none;
+    /* Un glissé horizontal tourne le cube, un glissé vertical fait défiler la page. */
+    touch-action: pan-y;
+    border-radius: 1rem;
+
+    &.orientable {
+      cursor: grab;
+    }
+    &.orientable:active {
+      cursor: grabbing;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .cube3d {
+    position: relative;
+    width: var(--s);
+    height: var(--s);
+    transform-style: preserve-3d;
+  }
+
+  .cubie {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--plastique);
+    backface-visibility: hidden;
+  }
+
+  .face-U {
+    transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+  }
+  .face-D {
+    transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+  }
+  .face-F {
+    transform: translateZ(calc(var(--s) / 2));
+  }
+  .face-B {
+    transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+  }
+  .face-R {
+    transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+  }
+  .face-L {
+    transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+  }
+
+  .autocollant {
+    width: 86%;
+    height: 86%;
+    border-radius: 16%;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+
+  .c-jaune {
+    --c: var(--jaune);
+  }
+  .c-blanc {
+    --c: var(--blanc);
+  }
+  .c-vert {
+    --c: var(--vert);
+  }
+  .c-orange {
+    --c: var(--orange);
+  }
+  .c-bleu {
+    --c: var(--bleu);
+  }
+  .c-rouge {
+    --c: var(--rouge);
+  }
+  .c-gris {
+    --c: var(--gris);
+  }
+}
